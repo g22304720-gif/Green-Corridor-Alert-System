@@ -61,6 +61,7 @@
                 <th>Start</th>
                 <th>Destination</th>
                 <th>Priority</th>
+                <th>Status</th>
               </tr>
             </thead>
             <tbody id="requestTable"></tbody>
@@ -111,12 +112,16 @@
 
           <h3 id="progressText">0% Completed</h3>
 
-          <button onclick="moveAmbulance()">Move Ambulance</button>
+          <button onclick="startAmbulance()">Start Ambulance</button>
+          <button onclick="resetJourney()">Reset Journey</button>
         </div>
       </section>
       <section id="alerts" class="page hidden">
         <div class="content-box">
           <h2>Traffic Alerts</h2>
+
+          <input type="text" id="alertMessage" placeholder="Enter traffic alert message"/>
+          <button onclick="addNewAlert()" class="alert-btn">Add Alert</button>
           <ul id="alertList">
             <li>No traffic alerts available.</li>
           </ul>

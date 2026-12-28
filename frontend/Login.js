@@ -50,41 +50,83 @@ document.getElementById("showPassword").addEventListener("click", function () {
   }
 });
 
-// DEMO LOGIN
+// LOGIN API
 
-loginForm.addEventListener("submit", function (e) {
+loginForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  alert("Login Successful!");
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
 
-  window.location.href = "dashboard.html";
+  try {
+    const response = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.user));
+
+      window.location.href = "dashboard.html";
+    } else {
+      alert(data.message);
+    }
+
+  } catch (error) {
+    console.log(error);
+    alert("Server connection failed!");
+  }
 });
 
-// DEMO SIGNUP
+// SIGNUP API
 
-signupForm.addEventListener("submit", function (e) {
+signupForm.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  alert("Signup Successful!");
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
 
-  window.location.href = "dashboard.html";
+  try {
+    const response = await fetch("http://localhost:3000/api/auth/register", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ name, email, password })
+    });
+
+    const data = await response.json();
+
+    if (response.ok) {
+      alert(data.message);
+      signupForm.reset();
+      loginTab.click();
+    } else {
+      alert(data.message);
+    }
+
+  } catch (error) {
+    console.log(error);
+    alert("Server connection failed!");
+  }
 });
 
-// GOOGLE BUTTON
+// // GOOGLE BUTTON
 
-document.getElementById("googleBtn").addEventListener("click", () => {
-  alert("Google Authentication will be connected with Firebase.");
-});
+// document.getElementById("googleBtn").addEventListener("click", () => {
+//   alert("Google Authentication will be connected with Firebase.");
+// });
 
-// PHONE BUTTON
+// // PHONE BUTTON
 
-document.getElementById("phoneBtn").addEventListener("click", () => {
-  alert("Phone OTP Authentication will be connected with Firebase.");
-});
+// document.getElementById("phoneBtn").addEventListener("click", () => {
+//   alert("Phone OTP Authentication will be connected with Firebase.");
+// });
 
-// FORGOT PASSWORD
-
-document.getElementById("forgotPassword").addEventListener("click", (e) => {
-  e.preventDefault();
-  alert("Password Reset will be connected with Firebase.");
-});
